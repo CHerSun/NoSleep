@@ -31,6 +31,10 @@ namespace NoSleep
             this.dataGridViewApps = new System.Windows.Forms.DataGridView();
             this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colExePath = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.groupBoxWatchMode = new System.Windows.Forms.GroupBox();
+            this.watchModeLayout = new System.Windows.Forms.FlowLayoutPanel();
+            this.radioButtonWatchRunning = new System.Windows.Forms.RadioButton();
+            this.radioButtonWatchForeground = new System.Windows.Forms.RadioButton();
             this.buttonAdd = new System.Windows.Forms.Button();
             this.buttonRemove = new System.Windows.Forms.Button();
             this.buttonEnable = new System.Windows.Forms.Button();
@@ -40,6 +44,8 @@ namespace NoSleep
             this.rightButtons = new System.Windows.Forms.FlowLayoutPanel();
             this.tableLayout = new System.Windows.Forms.TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewApps)).BeginInit();
+            this.groupBoxWatchMode.SuspendLayout();
+            this.watchModeLayout.SuspendLayout();
             this.tableLayout.SuspendLayout();
             this.leftButtons.SuspendLayout();
             this.rightButtons.SuspendLayout();
@@ -77,6 +83,55 @@ namespace NoSleep
             this.colExePath.HeaderText = Properties.Strings.Col_ExePath;
             this.colExePath.MinimumWidth = 8;
             this.colExePath.Name = "colExePath";
+            //
+            // radioButtonWatchRunning
+            //
+            this.radioButtonWatchRunning.AutoSize = true;
+            this.radioButtonWatchRunning.Checked = true;
+            this.radioButtonWatchRunning.Location = new System.Drawing.Point(4, 6);
+            this.radioButtonWatchRunning.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.radioButtonWatchRunning.Name = "radioButtonWatchRunning";
+            this.radioButtonWatchRunning.TabIndex = 0;
+            this.radioButtonWatchRunning.TabStop = true;
+            this.radioButtonWatchRunning.Text = Properties.Strings.WatchMode_AnyRunning;
+            this.radioButtonWatchRunning.UseVisualStyleBackColor = true;
+            this.radioButtonWatchRunning.CheckedChanged += new System.EventHandler(this.WatchMode_Changed);
+            //
+            // radioButtonWatchForeground
+            //
+            this.radioButtonWatchForeground.AutoSize = true;
+            this.radioButtonWatchForeground.Location = new System.Drawing.Point(4, 50);
+            this.radioButtonWatchForeground.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.radioButtonWatchForeground.Name = "radioButtonWatchForeground";
+            this.radioButtonWatchForeground.TabIndex = 1;
+            this.radioButtonWatchForeground.Text = Properties.Strings.WatchMode_Foreground;
+            this.radioButtonWatchForeground.UseVisualStyleBackColor = true;
+            this.radioButtonWatchForeground.CheckedChanged += new System.EventHandler(this.WatchMode_Changed);
+            //
+            // watchModeLayout
+            //
+            this.watchModeLayout.AutoSize = true;
+            this.watchModeLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.watchModeLayout.Controls.Add(this.radioButtonWatchRunning);
+            this.watchModeLayout.Controls.Add(this.radioButtonWatchForeground);
+            this.watchModeLayout.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.watchModeLayout.Location = new System.Drawing.Point(4, 26);
+            this.watchModeLayout.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.watchModeLayout.Name = "watchModeLayout";
+            this.watchModeLayout.TabIndex = 0;
+            this.watchModeLayout.WrapContents = false;
+            //
+            // groupBoxWatchMode
+            //
+            this.groupBoxWatchMode.AutoSize = true;
+            this.groupBoxWatchMode.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.groupBoxWatchMode.Controls.Add(this.watchModeLayout);
+            this.groupBoxWatchMode.Margin = new System.Windows.Forms.Padding(4, 6, 4, 10);
+            this.groupBoxWatchMode.Name = "groupBoxWatchMode";
+            this.groupBoxWatchMode.Padding = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.groupBoxWatchMode.TabIndex = 1;
+            this.groupBoxWatchMode.TabStop = false;
+            this.groupBoxWatchMode.Text = Properties.Strings.WatchMode_Group;
             //
             // buttonAdd
             //
@@ -146,6 +201,7 @@ namespace NoSleep
             this.leftButtons.Location = new System.Drawing.Point(0, 0);
             this.leftButtons.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.leftButtons.Name = "leftButtons";
+            this.leftButtons.TabIndex = 2;
             this.leftButtons.WrapContents = false;
             //
             // rightButtons
@@ -158,6 +214,7 @@ namespace NoSleep
             this.rightButtons.Location = new System.Drawing.Point(0, 0);
             this.rightButtons.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rightButtons.Name = "rightButtons";
+            this.rightButtons.TabIndex = 3;
             this.rightButtons.WrapContents = false;
             //
             // tableLayout
@@ -166,22 +223,25 @@ namespace NoSleep
             this.tableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
             this.tableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayout.Controls.Add(this.dataGridViewApps, 0, 0);
-            this.tableLayout.Controls.Add(this.leftButtons, 0, 1);
-            this.tableLayout.Controls.Add(this.rightButtons, 1, 1);
+            this.tableLayout.Controls.Add(this.groupBoxWatchMode, 0, 1);
+            this.tableLayout.Controls.Add(this.leftButtons, 0, 2);
+            this.tableLayout.Controls.Add(this.rightButtons, 1, 2);
             this.tableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayout.Location = new System.Drawing.Point(0, 0);
             this.tableLayout.Name = "tableLayout";
-            this.tableLayout.RowCount = 2;
+            this.tableLayout.RowCount = 3;
             this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
             this.tableLayout.SetColumnSpan(this.dataGridViewApps, 2);
-            this.tableLayout.Size = new System.Drawing.Size(876, 555);
+            this.tableLayout.SetColumnSpan(this.groupBoxWatchMode, 2);
+            this.tableLayout.Size = new System.Drawing.Size(876, 702);
             //
             // ConfigureAppsForm
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(876, 555);
+            this.ClientSize = new System.Drawing.Size(876, 702);
             this.Controls.Add(this.tableLayout);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -194,6 +254,10 @@ namespace NoSleep
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewApps)).EndInit();
             this.tableLayout.ResumeLayout(false);
             this.tableLayout.PerformLayout();
+            this.groupBoxWatchMode.ResumeLayout(false);
+            this.groupBoxWatchMode.PerformLayout();
+            this.watchModeLayout.ResumeLayout(false);
+            this.watchModeLayout.PerformLayout();
             this.leftButtons.ResumeLayout(false);
             this.leftButtons.PerformLayout();
             this.rightButtons.ResumeLayout(false);
@@ -210,6 +274,10 @@ namespace NoSleep
         private System.Windows.Forms.Button buttonRemove;
         private System.Windows.Forms.DataGridViewTextBoxColumn colName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colExePath;
+        private System.Windows.Forms.GroupBox groupBoxWatchMode;
+        private System.Windows.Forms.FlowLayoutPanel watchModeLayout;
+        private System.Windows.Forms.RadioButton radioButtonWatchRunning;
+        private System.Windows.Forms.RadioButton radioButtonWatchForeground;
         private System.Windows.Forms.Button buttonEnable;
         private System.Windows.Forms.Button buttonClose;
         private System.Windows.Forms.Label labelWatchState;

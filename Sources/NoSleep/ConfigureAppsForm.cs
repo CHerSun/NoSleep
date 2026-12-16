@@ -23,6 +23,23 @@ namespace NoSleep
             dataGridViewApps.DataSource = mainForm.WatchedApps;
             UpdateRemoveState();
             UpdateEnabledState(mainForm.UserWatchingEnabled);
+            ShowWatchMode(mainForm.UserWatchMode);
+        }
+
+        /// <summary> Click on a watch-mode radio button - persist the selected mode (the list stays the same). </summary>
+        private void WatchMode_Changed(object sender, EventArgs e)
+        {
+            // The state is read rather than taken from the sender: the radio pair raises this
+            // twice per change (one unchecked, the other checked), and the paired event is then
+            // a harmless no-op in the settings property.
+            mainForm.UserWatchMode = radioButtonWatchForeground.Checked ? WatchMode.Foreground : WatchMode.AnyRunning;
+        }
+
+        // Render helper only - the mode itself goes through the main form's settings property.
+        private void ShowWatchMode(WatchMode mode)
+        {
+            radioButtonWatchForeground.Checked = mode == WatchMode.Foreground;
+            radioButtonWatchRunning.Checked = mode == WatchMode.AnyRunning;
         }
 
         private void ButtonAdd_Click(object sender, EventArgs e)
