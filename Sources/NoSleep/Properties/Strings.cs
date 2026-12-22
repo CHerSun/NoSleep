@@ -120,6 +120,10 @@ namespace NoSleep.Properties
         internal static string Tooltip_Autostart => Get("Tooltip_Autostart");
         internal static string Tooltip_RememberState => Get("Tooltip_RememberState");
         internal static string Tooltip_ConfigureApps => Get("Tooltip_ConfigureApps");
+        internal static string Tooltip_ConfigureAppsForeground => Get("Tooltip_ConfigureAppsForeground");
+        internal static string WatchMode_Group => Get("WatchMode_Group");
+        internal static string WatchMode_AnyRunning => Get("WatchMode_AnyRunning");
+        internal static string WatchMode_Foreground => Get("WatchMode_Foreground");
         internal static string Tooltip_Enabled => Get("Tooltip_Enabled");
         internal static string Tooltip_KeepScreenOn => Get("Tooltip_KeepScreenOn");
         internal static string Tooltip_BlockLidSleep => Get("Tooltip_BlockLidSleep");

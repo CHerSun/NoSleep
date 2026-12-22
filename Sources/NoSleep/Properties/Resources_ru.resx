@@ -104,6 +104,9 @@
   <data name="Tooltip_ConfigureApps" xml:space="preserve">
     <value>Препятствовать сну, пока запущена хотя бы одна из этих программ.</value>
   </data>
+  <data name="Tooltip_ConfigureAppsForeground" xml:space="preserve">
+    <value>Препятствовать сну, пока одна из этих программ на переднем плане.</value>
+  </data>
   <data name="Tooltip_Enabled" xml:space="preserve">
     <value>Должен ли NoSleep препятствовать сну?</value>
   </data>
@@ -205,5 +208,14 @@
   </data>
   <data name="Form_Title" xml:space="preserve">
     <value>Настройка отслеживаемых программ</value>
+  </data>
+  <data name="WatchMode_Group" xml:space="preserve">
+    <value>Предотвращать сон</value>
+  </data>
+  <data name="WatchMode_AnyRunning" xml:space="preserve">
+    <value>Пока запущена хотя бы одна из этих программ</value>
+  </data>
+  <data name="WatchMode_Foreground" xml:space="preserve">
+    <value>Пока одна из этих программ на переднем плане</value>
   </data>
 </root>

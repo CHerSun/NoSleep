@@ -163,6 +163,9 @@
   <data name="Tooltip_ConfigureApps" xml:space="preserve">
     <value>Prevent sleep while any of these apps is running.</value>
   </data>
+  <data name="Tooltip_ConfigureAppsForeground" xml:space="preserve">
+    <value>Prevent sleep while one of these apps is in the foreground.</value>
+  </data>
   <data name="Tooltip_Enabled" xml:space="preserve">
     <value>Should NoSleep prevent sleep?</value>
   </data>
@@ -264,5 +267,14 @@
   </data>
   <data name="Form_Title" xml:space="preserve">
     <value>Configure Applications to monitor</value>
+  </data>
+  <data name="WatchMode_Group" xml:space="preserve">
+    <value>Prevent sleep</value>
+  </data>
+  <data name="WatchMode_AnyRunning" xml:space="preserve">
+    <value>While any of these apps is running</value>
+  </data>
+  <data name="WatchMode_Foreground" xml:space="preserve">
+    <value>While one of these apps is in the foreground</value>
   </data>
 </root>

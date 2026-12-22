@@ -8,8 +8,23 @@ using System.Windows.Forms;
 namespace NoSleep
 {
     /// <summary>
-    /// Watches the configured applications list and reports whether any of them is running.
-    /// Owns the scan timer and the path/name caches; everything runs on the UI thread.
+    /// What the watched list is tested against. Numeric values are persisted in the
+    /// WatchedAppsMode user setting - do not renumber.
+    /// </summary>
+    internal enum WatchMode
+    {
+        /// <summary> A watched app anywhere in the process list - the 1.4.x rule. </summary>
+        AnyRunning = 0,
+        /// <summary> A watched app owning the foreground window. Anything else in front - another
+        /// app, the desktop, a locked session - lets Windows behave normally. </summary>
+        Foreground = 1,
+    }
+
+    /// <summary>
+    /// Watches the configured applications list and reports whether the watch condition holds:
+    /// any of them running (default), or one of them in the foreground (see <see cref="WatchMode"/>).
+    /// Owns the scan timer and the path/name caches; everything runs on the UI thread. Both rules
+    /// share that timer's cadence (the scan interval setting).
     /// Scanning is gated from outside (see <see cref="SetActive"/>): the scanner runs only
     /// while the whole chain is on - the app is user-enabled AND watching is active.
     ///
@@ -32,12 +47,16 @@ namespace NoSleep
         private HashSet<string> _pathSet;
         private HashSet<string> _nameSet;
         private bool _anyRunning = true; // unknown == true (the optimistic/safe side)
+        private WatchMode _mode;
 
         /// <summary> Raised on the UI thread whenever <see cref="AnyRunning"/> changes. </summary>
         public event EventHandler AnyRunningChanged;
 
-        /// <summary> Whether any watched app is running - or TRUE while unknown (scanner off). </summary>
+        /// <summary> Whether the watch condition holds - or TRUE while unknown (scanner off). </summary>
         public bool AnyRunning => _anyRunning;
+
+        /// <summary> Which condition is tested: a watched app running, or one in the foreground. </summary>
+        public WatchMode Mode => _mode;
 
         public AppMonitor(BindingList<AppEntry> apps, int scanIntervalMs)
         {
@@ -76,6 +95,17 @@ namespace NoSleep
             }
         }
 
+        /// <summary> Switch the tested condition. A running scanner re-evaluates at once; an idle
+        /// one just remembers the mode for its next activation. </summary>
+        public void SetMode(WatchMode mode)
+        {
+            if (mode == _mode)
+                return;
+            _mode = mode;
+            if (_timer.Enabled)
+                Scan();
+        }
+
         private void SetAnyRunning(bool value)
         {
             if (_anyRunning == value)
@@ -103,6 +133,27 @@ namespace NoSleep
                                .ToHashSet(StringComparer.OrdinalIgnoreCase);
             }
 
+            return _mode == WatchMode.Foreground ? IsWatchedForeground() : IsAnyWatchedRunning();
+        }
+
+        /// <summary> Foreground mode: only the app in front counts. </summary>
+        private bool IsWatchedForeground()
+        {
+            ForegroundApp.Refresh();
+
+            // NoSleep's own window in front (the tray menu, the configure dialog): the app the
+            // user came from cannot be seen - keep the previous answer rather than drop
+            // prevention under the very menu that reports it.
+            if (ForegroundApp.IsOwnProcess)
+                return _anyRunning;
+
+            string path = ForegroundApp.ImagePath;
+            return path != null && (_pathSet.Contains(path) || _nameSet.Contains(ForegroundApp.ExeName));
+        }
+
+        /// <summary> Running mode: the full process list is scanned (the 1.4.x rule). </summary>
+        private bool IsAnyWatchedRunning()
+        {
             return Process.GetProcesses().Any(p =>
             {
                 // Exception free Process path extraction.

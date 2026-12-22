@@ -78,6 +78,21 @@ namespace NoSleep
                 SyncWatching();
             }
         }
+        /// <summary> Apps watch mode: 0 = prevent while any listed app is running (the 1.4.x rule),
+        /// 1 = only while a listed app is in the foreground. Persisted as an int; invalid
+        /// hand-edited values fall back to the default mode. </summary>
+        public WatchMode UserWatchMode
+        {
+            get => ValidatedWatchMode();
+            set
+            {
+                if (ValidatedWatchMode() == value)
+                    return;
+                Settings.Default.WatchedAppsMode = (int)value;
+                Settings.Default.Save();
+                _controller.SetWatchMode(value);
+            }
+        }
         /// <summary> Whether the display is kept on while prevention is active. </summary>
         public bool UserKeepScreenOn
         {
@@ -128,6 +143,12 @@ namespace NoSleep
         {
             var mode = (ActivityMode)Settings.Default.SimulateActivity;
             return Enum.IsDefined(typeof(ActivityMode), mode) ? mode : ActivityMode.Off;
+        }
+
+        private WatchMode ValidatedWatchMode()
+        {
+            var mode = (WatchMode)Settings.Default.WatchedAppsMode;
+            return Enum.IsDefined(typeof(WatchMode), mode) ? mode : WatchMode.AnyRunning;
         }
         public bool UserAutoStart
         {
@@ -190,6 +211,7 @@ namespace NoSleep
                                             Settings.Default.JiggleIntervalMs,
                                             Settings.Default.JiggleJitterPercent);
             _controller = new SleepController(backend, _appMonitor);
+            _controller.SetWatchMode(ValidatedWatchMode()); // before the UI subscribes: only the mode is set here
             _controller.StateChanged += (s, e) => RefreshFromState();
 
             // Apply initial state. The null guards mean "the capability exists on this machine"
@@ -349,6 +371,10 @@ namespace NoSleep
             _menuItem_Enabled.Checked = _controller.UserEnabled;
             _menuItem_DisplayRequired.Checked = _controller.KeepScreenOn;
             _menuItem_ConfigureApps.Checked = IsWatchingFeatureActive;
+            // The tooltip names the rule in effect (a listed app running, or one in the foreground).
+            _menuItem_ConfigureApps.ToolTipText = _controller.WatchMode == WatchMode.Foreground
+                ? Strings.Tooltip_ConfigureAppsForeground
+                : Strings.Tooltip_ConfigureApps;
             if (_menuItem_BlockLidSleep != null)
             {
                 _menuItem_BlockLidSleep.Checked = _controller.BlockLidSleep;

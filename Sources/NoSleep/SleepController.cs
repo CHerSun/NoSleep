@@ -32,7 +32,12 @@ namespace NoSleep
         /// <summary> Whether the apps-watching feature currently gates prevention (watching enabled AND list non-empty). </summary>
         public bool WatchingActive { get; private set; }
 
-        /// <summary> Same formula as 1.5.x: enabled, and (not watching, or a watched app is running). </summary>
+        /// <summary> Which condition the app watch tests: a watched app running anywhere, or one
+        /// in the foreground. </summary>
+        public WatchMode WatchMode => _monitor.Mode;
+
+        /// <summary> Same formula as 1.5.x: enabled, and (not watching, or the watch condition holds -
+        /// a watched app running, or in the foreground per <see cref="WatchMode"/>). </summary>
         public bool EffectivePreventSleep => UserEnabled && (!WatchingActive || _monitor.AnyRunning);
 
         /// <summary> True when the lid override is wanted but the power APIs refused it while
@@ -83,6 +88,16 @@ namespace NoSleep
             WatchingActive = value;
             UpdateMonitorGate();
             Apply();
+        }
+
+        /// <summary> Which condition the app watch tests. A running monitor re-evaluates at once;
+        /// a changed answer re-applies through its AnyRunningChanged event. </summary>
+        public void SetWatchMode(WatchMode mode)
+        {
+            if (_monitor.Mode == mode)
+                return;
+            _monitor.SetMode(mode);
+            StateChanged?.Invoke(this, EventArgs.Empty); // the UI names the active rule
         }
 
         /// <summary> The app scanner runs only while the whole chain is on:

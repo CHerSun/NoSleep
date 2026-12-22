@@ -141,6 +141,18 @@ namespace NoSleep.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int WatchedAppsMode {
+            get {
+                return ((int)(this["WatchedAppsMode"]));
+            }
+            set {
+                this["WatchedAppsMode"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool BlockLidSleep {
             get {

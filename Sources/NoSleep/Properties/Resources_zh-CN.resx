@@ -104,6 +104,9 @@
   <data name="Tooltip_ConfigureApps" xml:space="preserve">
     <value>当这些程序中的任意一个正在运行时阻止睡眠。</value>
   </data>
+  <data name="Tooltip_ConfigureAppsForeground" xml:space="preserve">
+    <value>当这些程序中的任意一个位于前台时阻止睡眠。</value>
+  </data>
   <data name="Tooltip_Enabled" xml:space="preserve">
     <value>NoSleep 是否应阻止睡眠?</value>
   </data>
@@ -205,5 +208,14 @@
   </data>
   <data name="Form_Title" xml:space="preserve">
     <value>配置监视的应用程序</value>
+  </data>
+  <data name="WatchMode_Group" xml:space="preserve">
+    <value>阻止睡眠的时机</value>
+  </data>
+  <data name="WatchMode_AnyRunning" xml:space="preserve">
+    <value>当这些程序中任意一个正在运行时</value>
+  </data>
+  <data name="WatchMode_Foreground" xml:space="preserve">
+    <value>当这些程序中任意一个位于前台时</value>
   </data>
 </root>

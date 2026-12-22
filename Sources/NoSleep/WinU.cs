@@ -167,6 +167,26 @@ namespace NoSleep
             }
         }
 
+        // --- foreground window (foreground watch mode; user32.dll) ---
+        [DllImport("user32.dll")]
+        static internal extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+        /// <summary> Id of the process that owns the window; 0 for an invalid window. The raw API
+        /// returns the THREAD id and hands the process id back through its out parameter, so it is
+        /// wrapped here - callers can no longer mix the two up. </summary>
+        internal static uint GetWindowProcessId(IntPtr hWnd)
+        {
+            GetWindowThreadProcessId(hWnd, out uint processId);
+            return processId;
+        }
+
+        /// <summary> Related window by command (GW_CHILD / GW_HWNDNEXT are all ForegroundApp uses). </summary>
+        [DllImport("user32.dll")]
+        static internal extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
         // --- Windows color mode detection (used only to pick the inactive tray icon color) ---
         private const string ThemeKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
         /// <summary> Cached read-only handle to the Personalize key; saves ~640 B/call of the naive open+read+dispose pattern. </summary>
@@ -232,8 +252,13 @@ namespace NoSleep
         private const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
 
         public static unsafe string TryGetExecutablePath(this Process process)
+            => TryGetExecutablePath(process.Id);
+
+        /// <summary> Full image path of the given process, or null when it cannot be opened or
+        /// queried (exception-free). </summary>
+        internal static unsafe string TryGetExecutablePath(int processId)
         {
-            IntPtr hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, process.Id);
+            IntPtr hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, processId);
             if (hProcess == IntPtr.Zero)
                 return null;
 
